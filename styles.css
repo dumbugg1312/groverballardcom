@@ -355,12 +355,14 @@ a.frame:hover { border-color: var(--accent); }
   padding-bottom: 16px;
   border-bottom: 3px solid var(--ink);
 }
+/* The arrange switch and the print button always share one line. */
 .cv-tools {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px 16px;
   font-size: .9375rem;
+  white-space: nowrap;
 }
 
 .switch { display: flex; align-items: center; }
@@ -640,6 +642,26 @@ a.frame:hover { border-color: var(--accent); }
   .said p { font-size: 1.1875rem; }
 
   .footer-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phones: tighten the CV tools so they stay on one line. */
+@media screen and (max-width: 480px) {
+  .cv-tools { gap: 8px; font-size: .8125rem; }
+  .switch span { margin-right: 6px; }
+  .switch button,
+  .btn { padding: 0 9px; font-size: .8125rem; }
+}
+@media screen and (max-width: 400px) {
+  .cv-tools { font-size: .75rem; }
+  .switch button,
+  .btn { padding: 0 8px; font-size: .75rem; }
+}
+/* Too narrow for the label: the group's aria-label still names it. */
+@media screen and (max-width: 359px) {
+  .switch span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); margin: 0;
+  }
 }
 
 /* Small phones: keep the whole header on screen. */
